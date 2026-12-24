@@ -4,7 +4,7 @@
 
 > **所见即所得的 Markdown 桌面编辑器** —— 本地、开箱即用。
 
-[![version](https://img.shields.io/badge/version-v1.0.0-2ea44f?style=flat-square)](https://github.com/fei33fei/Trifluisnote/releases)
+[![version](https://img.shields.io/badge/version-v1.1.0-2ea44f?style=flat-square)](https://github.com/fei33fei/Trifluisnote/releases)
 [![license](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](./LICENSE)
 ![platform](https://img.shields.io/badge/platform-Windows%20x64-0078d4?style=flat-square)
 ![electron](https://img.shields.io/badge/Electron-45-47848F?style=flat-square)
@@ -13,17 +13,18 @@
 输入 Markdown 的同时看到渲染结果，源码模式与所见即所得共用同一份文档模型。
 **纯本地运行：文件不出本机，不联网，不订阅。**
 
-> ### 🆕 v1.0.0 已发布
+> ### 🆕 v1.1.0 已发布
 >
-> 这一版加了两件事：
-> **全新图标**（程序图标和 `.md` 文件图标统一换成新的标识）、
-> **软件内更新**（装好的程序启动时自动去 GitHub 查新版本，「帮助 → 检查更新…」可以手动查；
-> 有新版本就在软件里下载并安装，不用自己去网页上找安装包）。
+> 这一版打磨了三处：
+> **缩放换快捷键**（`Ctrl+=` 放大 / `Ctrl+-` 缩小 / `Ctrl+0` 回到 100%，
+> 还能按住 `Ctrl` 滚轮直接缩放）、
+> **模式按钮说清切到哪个模式**（源码模式下那个按钮改成「所见即所得模式」）、
+> **状态栏窄窗口自适应**（永远一行，文件名优先留着，目录压成省略号）。
 >
-> 👉 **[⬇ 点此下载 v1.0.0 安装版](https://github.com/fei33fei/Trifluisnote/releases/download/v1.0.0/Trifluisnote-1.0.0-x64-setup.exe)**
+> 👉 **[⬇ 点此下载 v1.1.0 安装版](https://github.com/fei33fei/Trifluisnote/releases/download/v1.1.0/Trifluisnote-1.1.0-x64-setup.exe)**
 > ｜ [全部版本](https://github.com/fei33fei/Trifluisnote/releases)
 >
-> 这一版只出安装版（便携版不能自动更新）；旧版本的便携版仍可在「全部版本」里下载。
+> 装好的 v1.0.0 启动时会在软件里提示新版本，可以直接在里面更新，不用自己下载。
 
 ## 目录
 
@@ -33,6 +34,7 @@
 - [打开本地已有的 md 文件](#打开本地已有的-md-文件)
 - [已知问题：安装目录被移动后 .md 关联失效](#已知问题安装目录被移动后-md-关联失效)
 - [安装包与文件关联（v0.3）](#安装包与文件关联v03)
+- [v1.1 功能](#v11-功能)
 - [v0.3 界面调整](#v03-界面调整)
 - [v0.3 踩的坑](#v03-踩的坑)
 - [v0.2 功能](#v02-功能)
@@ -200,6 +202,19 @@ Trifluisnote.exe D:\notes\my-note.md
 
 **便携版不写注册表**：便携版走的是另一份 NSIS 脚本，不会调用 `customInstall`，
 所以不会出现「打开方式指着一个临时目录」的情况。
+
+## v1.1 功能
+
+这一版是三处打磨，不改文档模型、不动文件格式。
+
+| 改动 | 说明 |
+|---|---|
+| 缩放换快捷键 | `Ctrl+=` 放大、`Ctrl+-` 缩小、`Ctrl+0` 回到 100%（原先是 `Ctrl+Shift+=` 放大）；按住 `Ctrl` 滚轮也能缩放。档位走 Chrome 那一套：100% → 110% → 125% → 150% → 175% → 200% → 250% → 300% → 400% → 500% |
+| 模式按钮说清切到哪个模式 | 状态栏那个按钮，所见即所得下显示「源码模式」、源码模式下显示「所见即所得模式」（原先显示的是当前模式，两种情况下都写着「源码模式」）；自绘菜单里「编辑 → 源码模式」那一项跟着一起改 |
+| 状态栏窄窗口自适应 | 状态栏永远只占一行，不再窄了就往上长行把正文顶掉一截；路径拆成「目录 + 文件名」，目录可以压成省略号，文件名始终完整留着；宽度不够时按重要性逐个让位（字数/字符 → 自动保存提示 → 编码），模式按钮和主题下拉一直保留 |
+
+缩放快捷键在主进程接管，页面和应用菜单都收不到这个键 ——
+正文里不会敲进一个 `=`，一次按键也只缩一档。
 
 ## v0.3 界面调整
 
