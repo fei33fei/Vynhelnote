@@ -178,6 +178,8 @@ export interface TrifluisnoteApi {
   getMenuSpec(): Promise<{ menus: MenuSpec[]; inApp: boolean }>
   /** 触发一个菜单命令（自绘菜单栏走这条通道） */
   sendMenuCommand(command: string): Promise<void>
+  /** 页面缩放：1 = 放大一档，-1 = 缩小一档（Ctrl + 滚轮用） */
+  zoomStep(direction: 1 | -1): Promise<void>
   /** 读剪贴板文本（粘贴用） */
   readClipboardText(): Promise<string>
   /** 写剪贴板（复制 / 剪切用） */

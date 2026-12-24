@@ -475,6 +475,24 @@ export function App() {
       .catch(() => undefined)
   }, [])
 
+  /**
+   * 自绘菜单里「源码模式」那一项的文案跟着当前模式走。
+   *
+   * 显示的是「点下去会切到哪个模式」——
+   * 和状态栏那个按钮一个口径，免得两处说法打架。
+   */
+  const menuMenus = useMemo(() => {
+    if (!menuSpec) return []
+    return menuSpec.menus.map((menu) => ({
+      ...menu,
+      items: menu.items.map((item) =>
+        item.id === 'view.toggleSourceMode'
+          ? { ...item, label: mode === 'source' ? '所见即所得模式' : '源码模式' }
+          : item,
+      ),
+    }))
+  }, [menuSpec, mode])
+
   /** 切换到下一个主题。 */
   const cycleTheme = useCallback(() => {
     setTheme((prev) => {
@@ -782,6 +800,61 @@ export function App() {
     saveTab,
   ])
 
+  /* ---------- Ctrl + 滚轮：缩放 ---------- */
+
+  useEffect(() => {
+    /**
+     * 按住 Ctrl 滚一下，缩一档。
+     *
+     * preventDefault 是必须的：
+     *  一来页面不该跟着一起滚；
+     *  二来浏览器自己那条 Ctrl+滚轮 的缩放路径也会被挡掉，不会缩两次。
+     *
+     * 一次滚动事件不一定正好是一格 —— 拿捏不好就会轻轻一滚连跳好几档，
+     * 或者反过来该动的时候不动。攒的时候有两个坑，这里都堵上了：
+     *  - 方向反了（先往下滚了一点再往上滚）：之前攒的那点要丢掉，
+     *    否则一次滚动刚好不够一档，看着像滚不动；
+     *  - 隔了一会儿再看（另一次手势）：同样丢掉。
+     */
+    let acc = 0
+    let lastAt = 0
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) {
+        acc = 0
+        return
+      }
+      e.preventDefault()
+      const now = Date.now()
+      const unit = e.deltaMode === 1 ? 100 / 3 : e.deltaMode === 2 ? 400 : 1
+      const delta = e.deltaY * unit
+      if (now - lastAt > 400 || (acc !== 0 && Math.sign(acc) !== Math.sign(delta))) {
+        acc = 0
+      }
+      lastAt = now
+      acc += delta
+      /**
+       * 一格滚轮是多少像素不是定数 —— Chromium 在不同缩放下给的是 90、100 …
+       * 所以不能拿固定值去卡，否则有一格就是不动。
+       *  - 单个事件就够一格（>= 40 像素）→ 直接算一档；
+       *  - 比这更细的是触控板，一点点攒，攒够一格再算一档。
+       */
+      let steps = 0
+      if (Math.abs(delta) >= 40) {
+        steps = 1
+        acc = 0
+      } else {
+        steps = Math.floor(Math.abs(acc) / 90)
+        if (steps > 0) acc -= Math.sign(acc) * steps * 90
+      }
+      if (steps <= 0) return
+      // 向上滚 = 放大，向下滚 = 缩小（和浏览器一致）
+      const direction = delta < 0 ? 1 : -1
+      for (let i = 0; i < steps; i++) void window.tfn.zoomStep(direction)
+    }
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true })
+    return () => window.removeEventListener('wheel', onWheel, { capture: true })
+  }, [])
+
   /* ---------- 窗口失焦：赶紧落盘 ---------- */
 
   useEffect(() => {
@@ -927,7 +1000,7 @@ export function App() {
 
       {menuSpec?.inApp && (
         <MenuBar
-          menus={menuSpec.menus}
+          menus={menuMenus}
           checks={{ 'settings.toggleAutoSave': autoSave }}
           onCommand={(command) => void window.tfn.sendMenuCommand(command)}
         />
@@ -1010,9 +1083,11 @@ export function App() {
         <button
           className="tfn-statusbar__mode"
           onClick={() => setMode((m) => (m === 'source' ? 'wysiwyg' : 'source'))}
-          title="切换源码 / 所见即所得 (Ctrl+/)"
+          title={
+            mode === 'source' ? '切换到所见即所得模式 (Ctrl+/)' : '切换到源码模式 (Ctrl+/)'
+          }
         >
-          {mode === 'source' ? '源码模式' : '所见即所得'}
+          {mode === 'source' ? '所见即所得模式' : '源码模式'}
         </button>
         <span>{stats.words} 字</span>
         <span>{stats.chars} 字符</span>

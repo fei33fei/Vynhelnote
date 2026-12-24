@@ -6,6 +6,7 @@ import type { FileEncoding, StartupState, TabState } from '../shared/types'
 import { dropWindow } from './autosave'
 import { decodeText } from './encoding'
 import { takeStartupContent } from './startup'
+import { attachZoomShortcuts } from './zoom'
 
 /**
  * 每个窗口的状态。
@@ -200,6 +201,10 @@ export function createWindow(initialPath?: string): BrowserWindow {
 
   // 自绘标题栏之后菜单栏可能被系统收起来了，显式要求显示。
   win.setMenuBarVisibility(true)
+
+  // 缩放快捷键交给主进程：Ctrl+= 放大 / Ctrl+- 缩小 / Ctrl+0 回到 100%。
+  // 在这里接管，页面和应用菜单的缩放快捷键都会被挡掉，一次按键只缩一档。
+  attachZoomShortcuts(win)
 
   win.once('ready-to-show', () => win.show())
 

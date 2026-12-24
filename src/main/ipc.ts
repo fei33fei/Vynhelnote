@@ -21,6 +21,7 @@ import {
   setAutoSave,
 } from './autosave'
 import { MENU_SPEC, setAutoSaveChecked } from './menu'
+import { zoomIn, zoomOut, zoomReset, zoomStep } from './zoom'
 import { checkForUpdates } from './updater'
 import { baseUrlFor, embedLocalImages, migrateImages, saveImage } from './images'
 import {
@@ -237,6 +238,18 @@ export function registerIpc(): void {
   }))
 
   /**
+   * 渲染层滚轮缩放 → 主进程。
+   *
+   * 缩放只由主进程这一处写（键盘快捷键也走主进程）：
+   * 两边都写会打架，谁后写谁说了算，档位就对不上。
+   */
+  ipcMain.handle('zoom:step', (event, direction: number) => {
+    const win = BrowserWindow.fromWebContents(event.sender)
+    if (win) zoomStep(win, direction >= 0 ? 1 : -1)
+    return true
+  })
+
+  /**
    * 渲染层点菜单 → 主进程。
    *
    * 自绘菜单栏在渲染层里，它不直接执行动作，
@@ -247,13 +260,13 @@ export function registerIpc(): void {
     const win = BrowserWindow.fromWebContents(event.sender)
     switch (command) {
       case 'view.resetZoom':
-        win?.webContents.setZoomLevel(0)
+        if (win) zoomReset(win)
         return true
       case 'view.zoomIn':
-        if (win) win.webContents.setZoomLevel(win.webContents.getZoomLevel() + 0.5)
+        if (win) zoomIn(win)
         return true
       case 'view.zoomOut':
-        if (win) win.webContents.setZoomLevel(win.webContents.getZoomLevel() - 0.5)
+        if (win) zoomOut(win)
         return true
       case 'view.toggleFullScreen':
         if (win) win.setFullScreen(!win.isFullScreen())
