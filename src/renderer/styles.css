@@ -703,10 +703,66 @@ body {
   color: var(--tfn-statusbar-fg);
   background: var(--tfn-statusbar-bg);
   border-top: 1px solid var(--tfn-border);
+  /* 窗口再窄也不换行往上长行 */
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* 状态栏里的每一项都不许换行，也不许被挤扁 */
+.tfn-statusbar > *:not(.tfn-statusbar__spacer):not(.tfn-statusbar__path) {
+  flex: none;
+  white-space: nowrap;
 }
 
 .tfn-statusbar__spacer {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* 路径：目录可以被压窄（省略号），文件名始终留着 —— 名字比目录重要 */
+.tfn-statusbar__path {
+  display: flex;
+  align-items: baseline;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tfn-statusbar__dir {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tfn-statusbar__name {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* ---------- 窄窗口：状态栏只留一行 ---------- */
+/*
+ * 窗口一窄，状态栏就往上涨行，正文被顶掉一截。
+ * 这里改成永远一行：宽度不够时按重要性逐个让位，
+ * 文件名和路径优先留着 —— 目录压成省略号，文件名不动。
+ */
+@media (max-width: 1040px) {
+  .tfn-statusbar__count {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .tfn-statusbar__autosave {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .tfn-statusbar__encoding {
+    display: none;
+  }
 }
 
 /* 模式指示：点一下在源码 / 所见即所得之间切换（和「编辑」菜单同一套动作） */

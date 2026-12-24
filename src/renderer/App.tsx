@@ -935,6 +935,20 @@ export function App() {
   const themeOptions = useMemo(() => THEMES, [])
   const activeTab = tabs.find((t) => t.id === activeId)
 
+  /**
+   * 状态栏里显示的路径：目录和文件名分开。
+   *
+   * 窗口窄的时候，目录可以被压成省略号，
+   * 文件名留着 —— 名字比目录重要。
+   */
+  const pathParts = useMemo(() => {
+    const full = activeTab?.filePath
+    if (!full) return null
+    const cut = Math.max(full.lastIndexOf('\\'), full.lastIndexOf('/'))
+    if (cut < 0) return { dir: '', name: full }
+    return { dir: full.slice(0, cut + 1), name: full.slice(cut + 1) }
+  }, [activeTab?.filePath])
+
   /** 图片路径解析：按标签页各自的文档目录。 */
   const resolveImageFor = useCallback(
     (tabId: string) => (src: string) => resolveImageSrc(src, baseUrlsRef.current.get(tabId) ?? ''),
@@ -1073,13 +1087,26 @@ export function App() {
       </div>
 
       <footer className="tfn-statusbar">
-        <span>{activeTab?.filePath ?? '未保存到磁盘'}</span>
+        <span className="tfn-statusbar__path" title={activeTab?.filePath ?? '未保存到磁盘'}>
+          {pathParts ? (
+            <>
+              <span className="tfn-statusbar__dir">{pathParts.dir}</span>
+              <span className="tfn-statusbar__name">{pathParts.name}</span>
+            </>
+          ) : (
+            <span className="tfn-statusbar__name">未保存到磁盘</span>
+          )}
+        </span>
         <span className="tfn-statusbar__spacer" />
         {activeTab?.savedAt && !activeTab.dirty && (
-          <span>已自动保存 {new Date(activeTab.savedAt).toLocaleTimeString()}</span>
+          <span className="tfn-statusbar__autosave">
+            已自动保存 {new Date(activeTab.savedAt).toLocaleTimeString()}
+          </span>
         )}
-        {autoSave && !activeTab?.savedAt && <span>自动保存已开启</span>}
-        <span>{encodingLabel(activeTab?.encoding ?? 'utf8')}</span>
+        {autoSave && !activeTab?.savedAt && (
+          <span className="tfn-statusbar__autosave">自动保存已开启</span>
+        )}
+        <span className="tfn-statusbar__encoding">{encodingLabel(activeTab?.encoding ?? 'utf8')}</span>
         <button
           className="tfn-statusbar__mode"
           onClick={() => setMode((m) => (m === 'source' ? 'wysiwyg' : 'source'))}
@@ -1089,8 +1116,8 @@ export function App() {
         >
           {mode === 'source' ? '所见即所得模式' : '源码模式'}
         </button>
-        <span>{stats.words} 字</span>
-        <span>{stats.chars} 字符</span>
+        <span className="tfn-statusbar__count">{stats.words} 字</span>
+        <span className="tfn-statusbar__count">{stats.chars} 字符</span>
         <select
           className="tfn-select tfn-select--mini"
           value={theme}
