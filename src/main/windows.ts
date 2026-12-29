@@ -79,11 +79,11 @@ export function updateWindowTitle(win: BrowserWindow): void {
   const state = getWindowState(win)
   const active = state.tabs.find((t) => t.id === state.activeTabId)
   if (!active) {
-    win.setTitle('Trifluisnote')
+    win.setTitle('Vynhelnote')
     return
   }
   const count = state.tabs.length > 1 ? ` [${state.tabs.length}]` : ''
-  win.setTitle(`${active.title}${active.dirty ? ' •' : ''} — Trifluisnote${count}`)
+  win.setTitle(`${active.title}${active.dirty ? ' •' : ''} — Vynhelnote${count}`)
 }
 
 /**
@@ -127,7 +127,7 @@ export function createWindow(initialPath?: string): BrowserWindow {
     show: false,
     backgroundColor: '#ffffff',
     autoHideMenuBar: false,
-    title: 'Trifluisnote',
+    title: 'Vynhelnote',
     // 自绘标题栏：隐藏原生标题栏，把「图标 + 标签页」画在窗口最顶端。
     // titleBarOverlay 让系统把最小化/最大化/关闭画在内容区右上角。
     ...(USE_CUSTOM_TITLEBAR
@@ -197,7 +197,7 @@ export function createWindow(initialPath?: string): BrowserWindow {
     activeTabId: firstTab.id,
   })
 
-  if (initialPath) win.setTitle(`${basename(initialPath)} — Trifluisnote`)
+  if (initialPath) win.setTitle(`${basename(initialPath)} — Vynhelnote`)
 
   // 自绘标题栏之后菜单栏可能被系统收起来了，显式要求显示。
   win.setMenuBarVisibility(true)

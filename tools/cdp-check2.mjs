@@ -1,4 +1,4 @@
-// 通过 CDP 验证 Trifluisnote v0.1 的功能面
+// 通过 CDP 验证 Vynhelnote v0.1 的功能面
 // Usage: node cdp-check2.mjs <port>
 const port = process.argv[2] ?? '9333'
 const base = `http://127.0.0.1:${port}`

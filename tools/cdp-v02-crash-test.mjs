@@ -14,7 +14,7 @@ const base = `http://127.0.0.1:${port}`
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const recoveryDir = join(
   process.env.APPDATA ?? '',
-  'trifluisnote',
+  'vynhelnote',
   'recovery',
 )
 

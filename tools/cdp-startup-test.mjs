@@ -15,7 +15,7 @@
  *   4. 首次标记落在测试用的 userData 里（没污染真实 %APPDATA%）
  *
  * 全程用独立的临时 userData（--user-data-dir），不碰用户真实的
- * %APPDATA%\trifluisnote，也不动别的 electron 进程（只 taskkill 自己拉起来的
+ * %APPDATA%\vynhelnote，也不动别的 electron 进程（只 taskkill 自己拉起来的
  * 那个进程树，不按进程名批量杀）。
  */
 
@@ -171,7 +171,7 @@ const shotLater = join(shotDir, 'startup-later.png')
   const text = (info.text ?? '').trim()
   check(
     '首次启动：正文是启动内容（示例文档）',
-    text.includes('Trifluisnote') && text.includes('欢迎使用'),
+    text.includes('Vynhelnote') && text.includes('欢迎使用'),
     `正文首行="${text.split('\n')[0] ?? ''}"`,
   )
 }

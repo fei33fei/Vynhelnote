@@ -1,5 +1,5 @@
 /**
- * Trifluisnote 编辑器核心层。
+ * Vynhelnote 编辑器核心层。
  *
  * 设计约束：
  *  - 本模块不依赖 Electron、不依赖 React，只依赖 Milkdown/ProseMirror；

@@ -22,7 +22,7 @@ const md = join(root, 'demo.md')
 writeFileSync(
   md,
   [
-    '# Trifluisnote 界面示例',
+    '# Vynhelnote 界面示例',
     '',
     '正文会占满可用宽度，左右只留 16px 的空当（约 0.42cm）。',
     '',
@@ -36,7 +36,7 @@ writeFileSync(
     '## 代码块',
     '',
     '```js',
-    "console.log('hello, trifluis')",
+    "console.log('hello, vynhel')",
     '```',
     '',
   ].join('\n'),

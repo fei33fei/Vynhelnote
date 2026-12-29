@@ -670,7 +670,7 @@ export function App() {
 
   useEffect(() => {
     const tab = tabs.find((t) => t.id === activeId)
-    document.title = tab?.filePath ? `${tab.title} — Trifluisnote` : 'Trifluisnote'
+    document.title = tab?.filePath ? `${tab.title} — Vynhelnote` : 'Vynhelnote'
   }, [tabs, activeId])
 
   /**
@@ -687,7 +687,7 @@ export function App() {
   )
 
   useEffect(() => {
-    // 还没拿到初始文档时不要同步空清单，否则主进程会把窗口标题冲成「Trifluisnote」
+    // 还没拿到初始文档时不要同步空清单，否则主进程会把窗口标题冲成「Vynhelnote」
     if (!tabs.length) return
     void window.tfn.syncTabs(
       tabs.map((t) => ({

@@ -66,7 +66,7 @@ export const MENU_SPEC: MenuSpec[] = [
   {
     label: '帮助',
     items: [
-      { id: 'help.about', label: '关于 Trifluisnote' },
+      { id: 'help.about', label: '关于 Vynhelnote' },
       { id: 'help.checkUpdate', label: '检查更新…' },
     ],
   },

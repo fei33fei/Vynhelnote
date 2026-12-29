@@ -1,10 +1,10 @@
-# Trifluisnote
+# Vynhelnote
 
-![Trifluisnote 主界面](docs/screenshot.png)
+![Vynhelnote 主界面](docs/screenshot.png)
 
 > **所见即所得的 Markdown 桌面编辑器** —— 本地、开箱即用。
 
-[![version](https://img.shields.io/badge/version-v1.1.0-2ea44f?style=flat-square)](https://github.com/fei33fei/Trifluisnote/releases)
+[![version](https://img.shields.io/badge/version-v1.2.0-2ea44f?style=flat-square)](https://github.com/fei33fei/Vynhelnote/releases)
 [![license](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](./LICENSE)
 ![platform](https://img.shields.io/badge/platform-Windows%20x64-0078d4?style=flat-square)
 ![electron](https://img.shields.io/badge/Electron-45-47848F?style=flat-square)
@@ -13,18 +13,20 @@
 输入 Markdown 的同时看到渲染结果，源码模式与所见即所得共用同一份文档模型。
 **纯本地运行：文件不出本机，不联网，不订阅。**
 
-> ### 🆕 v1.1.0 已发布
+> ### 🆕 v1.2.0 已发布 —— 改名 Vynhelnote
 >
-> 这一版打磨了三处：
-> **缩放换快捷键**（`Ctrl+=` 放大 / `Ctrl+-` 缩小 / `Ctrl+0` 回到 100%，
-> 还能按住 `Ctrl` 滚轮直接缩放）、
-> **模式按钮说清切到哪个模式**（源码模式下那个按钮改成「所见即所得模式」）、
-> **状态栏窄窗口自适应**（永远一行，文件名优先留着，目录压成省略号）。
+> 项目正式从 **Trifluisnote** 改名为 **Vynhelnote**：
+> 仓库、应用、窗口标题、菜单、快捷方式名全部换成新名字。
+> **功能没有变动**，v1.1.0 的三处改动（缩放换快捷键 / 模式按钮说清切到哪个模式 /
+> 状态栏窄窗口自适应）原样保留。
 >
-> 👉 **[⬇ 点此下载 v1.1.0 安装版](https://github.com/fei33fei/Trifluisnote/releases/download/v1.1.0/Trifluisnote-1.1.0-x64-setup.exe)**
-> ｜ [全部版本](https://github.com/fei33fei/Trifluisnote/releases)
+> 👉 **[⬇ 点此下载 v1.2.0 安装版](https://github.com/fei33fei/Vynhelnote/releases/download/v1.2.0/Vynhelnote-1.2.0-x64-setup.exe)**
+> ｜ [全部版本](https://github.com/fei33fei/Vynhelnote/releases)
 >
-> 装好的 v1.0.0 启动时会在软件里提示新版本，可以直接在里面更新，不用自己下载。
+> **旧版 v1.1.0 及更早的安装包还能从 [Releases 页面](https://github.com/fei33fei/Vynhelnote/releases) 找到**，
+> 资产文件名也一并改成了 Vynhelnote-*（旧链接由 GitHub 自动跳转）。
+>
+> 装好的 v1.1.0 启动时会在软件里提示新版本，可以直接在里面更新，不用自己下载。
 
 ## 目录
 
@@ -54,7 +56,7 @@
 市面上的 Markdown 编辑器大多要么收费订阅、要么要联网登录，要么在中文排版和老文件编码上反复翻车。
 想写点东西而已，却要先解决一堆前置条件。
 
-Trifluisnote 是为自己写的一个编辑器，目标很直接：
+Vynhelnote 是为自己写的一个编辑器，目标很直接：
 
 - **打开就能写** —— 下载即用，不联网、不登录。
 - **所见即所得，但要可信** —— 渲染结果和源码必须是同一份文档的两种视图，不会出现「预览和源码对不上」。
@@ -87,10 +89,10 @@ Trifluisnote 是为自己写的一个编辑器，目标很直接：
 
 | 版本 | 点击下载 | 说明 |
 |---|---|---|
-| 🔵 **安装版 v1.0.0** | [⬇ Trifluisnote-1.0.0-x64-setup.exe](https://github.com/fei33fei/Trifluisnote/releases/download/v1.0.0/Trifluisnote-1.0.0-x64-setup.exe) | NSIS 安装包，已注册 `.md` 文件关联，支持软件内更新 |
-| 🟢 **便携版 v0.3.0** | [⬇ Trifluisnote-0.3.0-x64-portable.exe](https://github.com/fei33fei/Trifluisnote/releases/download/v0.3.0/Trifluisnote-0.3.0-x64-portable.exe) | 免安装，双击即用；不支持软件内更新 |
+| 🔵 **安装版 v1.0.0** | [⬇ Vynhelnote-1.0.0-x64-setup.exe](https://github.com/fei33fei/Vynhelnote/releases/download/v1.0.0/Vynhelnote-1.0.0-x64-setup.exe) | NSIS 安装包，已注册 `.md` 文件关联，支持软件内更新 |
+| 🟢 **便携版 v0.3.0** | [⬇ Vynhelnote-0.3.0-x64-portable.exe](https://github.com/fei33fei/Vynhelnote/releases/download/v0.3.0/Vynhelnote-0.3.0-x64-portable.exe) | 免安装，双击即用；不支持软件内更新 |
 
-也可以打开 [Releases 页面](https://github.com/fei33fei/Trifluisnote/releases) 自己挑版本 ——
+也可以打开 [Releases 页面](https://github.com/fei33fei/Vynhelnote/releases) 自己挑版本 ——
 历史版本都留在那里（旧版本有便携版和安装包）。
 
 > 下载完成后 Windows SmartScreen 可能提示「已保护你的电脑」，点「更多信息」→「仍要运行」即可
@@ -102,7 +104,7 @@ Trifluisnote 是为自己写的一个编辑器，目标很直接：
 下载完双击 exe 即可启动，也可以带上文件路径启动：
 
 ```
-Trifluisnote.exe D:\notes\my-note.md
+Vynhelnote.exe D:\notes\my-note.md
 ```
 
 ## 打开本地已有的 md 文件
@@ -112,8 +114,8 @@ Trifluisnote.exe D:\notes\my-note.md
 
 | 方式 | 说明 |
 |---|---|
-| 双击 `.md` 文件 | 安装版注册了文件关联（`.md` → `"…\Trifluisnote.exe" "%1"`）；前提是**装完不要再移动安装目录**，详见下面两节 |
-| 右键 → 打开方式 → Trifluisnote | 安装器会写 `Applications\Trifluisnote.exe`，所以这个应用**出现在「打开方式」列表里** |
+| 双击 `.md` 文件 | 安装版注册了文件关联（`.md` → `"…\Vynhelnote.exe" "%1"`）；前提是**装完不要再移动安装目录**，详见下面两节 |
+| 右键 → 打开方式 → Vynhelnote | 安装器会写 `Applications\Vynhelnote.exe`，所以这个应用**出现在「打开方式」列表里** |
 | 拖进窗口 | 走主进程读取，不是渲染层自己读 |
 | `Ctrl+O` / 工具栏「打开」 | 文件选择框 |
 
@@ -122,7 +124,7 @@ Trifluisnote.exe D:\notes\my-note.md
 > 用户右键 md 文件根本找不到它。补写这段注册的是 `build/installer.nsh`。
 >
 > 同一个宏还有第二个坑：它生成的打开命令里 **exe 路径不带引号**
-> （`D:\path\Trifluisnote.exe "%1"`）。装到带空格的目录时双击必然失败。
+> （`D:\path\Vynhelnote.exe "%1"`）。装到带空格的目录时双击必然失败。
 > v0.3.0 在 `build/installer.nsh` 里用 `customInstall`（它在关联宏之后执行）
 > 覆盖成带引号的写法。
 
@@ -131,7 +133,7 @@ Trifluisnote.exe D:\notes\my-note.md
 国内用户手上「原本就有」的 md 文件绝大多数是 **GBK/GB18030**（记事本、Word 另存、
 老工具导出都是这个编码）。按 UTF-8 硬解会整篇乱码，用户看到的就是「文件打不开」。
 
-所以 Trifluisnote 读文件时会先探 BOM、再试严格 UTF-8、失败才退 GBK；
+所以 Vynhelnote 读文件时会先探 BOM、再试严格 UTF-8、失败才退 GBK；
 **保存时按读出来时的原编码写回去**，不会把用户的 GBK 文件悄悄改成 UTF-8。
 当前文件的编码显示在状态栏里（`UTF-8` / `UTF-8 (BOM)` / `GBK` / `UTF-16 LE`）。
 
@@ -146,13 +148,13 @@ Trifluisnote.exe D:\notes\my-note.md
 
 | 项 | 实测结果 |
 |---|---|
-| 双击 `.md` | 不启动 Trifluisnote；用「打开方式」手动指定同样没有反应 |
-| 直接运行安装目录里的 `Trifluisnote.exe` | 正常启动，窗口正常显示，打开 / 编辑 / 保存都正常 |
-| `HKCU\Software\Classes\Applications\Trifluisnote.exe\shell\open\command` | `"D:\app\Trifluisnote\Trifluisnote.exe" "%1"` |
-| `HKCU\Software\Classes\Markdown Document\shell\open\command` | `D:\app\Trifluisnote\Trifluisnote.exe "%1"`（exe 路径**没有引号**） |
-| `HKCU\Software\Classes\Markdown Document\DefaultIcon` | `D:\app\Trifluisnote\resources\md.ico` |
-| 上面这些路径指向的目录 | 在本机**不存在**（软件实际在 `D:\Fey\appcode\Trifluisnote`） |
-| `HKCU\...\Explorer\FileExts\.md\UserChoice` | `ProgId = Applications\Trifluisnote.exe`，Hash 有效 → 双击走的就是上面那条命令 |
+| 双击 `.md` | 不启动 Vynhelnote；用「打开方式」手动指定同样没有反应 |
+| 直接运行安装目录里的 `Vynhelnote.exe` | 正常启动，窗口正常显示，打开 / 编辑 / 保存都正常 |
+| `HKCU\Software\Classes\Applications\Vynhelnote.exe\shell\open\command` | `"D:\app\Vynhelnote\Vynhelnote.exe" "%1"` |
+| `HKCU\Software\Classes\Markdown Document\shell\open\command` | `D:\app\Vynhelnote\Vynhelnote.exe "%1"`（exe 路径**没有引号**） |
+| `HKCU\Software\Classes\Markdown Document\DefaultIcon` | `D:\app\Vynhelnote\resources\md.ico` |
+| 上面这些路径指向的目录 | 在本机**不存在**（软件实际在 `D:\Fey\appcode\Vynhelnote`） |
+| `HKCU\...\Explorer\FileExts\.md\UserChoice` | `ProgId = Applications\Vynhelnote.exe`，Hash 有效 → 双击走的就是上面那条命令 |
 | 卸载注册项 `HKCU\...\Uninstall\{io.trifluisnote.app}_is1` | 不存在 → 装过，但没有留下卸载记录 |
 | 开始菜单 / 桌面快捷方式 | 不存在 |
 | `HKCU\Software\Classes\.md` 默认值 | `Markdown`（另一个软件的 ProgID）；`OpenWithProgids` 里有 `Markdown Document` |
@@ -160,7 +162,7 @@ Trifluisnote.exe D:\notes\my-note.md
 ### 推测（未验证）的原因
 
 「软件目录在安装**之后**被移动过」能解释上面全部现象：安装器把当时的
-`$INSTDIR`（`D:\app\Trifluisnote`）写死进了注册表，目录一移动，双击就变成
+`$INSTDIR`（`D:\app\Vynhelnote`）写死进了注册表，目录一移动，双击就变成
 「去执行一个已经不存在的位置」→ 系统报「找不到文件」。
 但「是否真的发生过移动」「移动发生在哪一步」没有独立证据，所以只写成推测。
 
@@ -172,8 +174,8 @@ Trifluisnote.exe D:\notes\my-note.md
 
 - 安装器在安装时按**实际的** `$INSTDIR` 重新写一遍全部关联 —— 装到哪个目录，注册的路径就是哪个目录；
 - 打开命令改成**带引号**的写法，装到带空格的目录（`Program Files`、自选目录）也能双击打开；
-- `Applications\Trifluisnote.exe\SupportedTypes` 的值名改成 `.md`（带点），Windows 的「默认应用」界面才认得出它；
-- 安装器**不读也不写** `FileExts\.md\UserChoice` —— 系统里已经选好的默认应用保持原样，Trifluisnote 只是作为「可选的打开方式」登记进去；
+- `Applications\Vynhelnote.exe\SupportedTypes` 的值名改成 `.md`（带点），Windows 的「默认应用」界面才认得出它；
+- 安装器**不读也不写** `FileExts\.md\UserChoice` —— 系统里已经选好的默认应用保持原样，Vynhelnote 只是作为「可选的打开方式」登记进去；
 - 卸载时如果 `.md` 的默认值指着我们，会把它摘掉，不留「指向已删除 ProgID」的悬空默认值。
 
 > ⚠️ 前提仍然是**装完不要再移动安装目录**。注册表里记的是绝对路径，
@@ -186,12 +188,12 @@ Trifluisnote.exe D:\notes\my-note.md
 | 键 | 值 | 作用 |
 |---|---|---|
 | `Classes\.md` | 默认值 = `Markdown Document` | 扩展名 → ProgID |
-| `Classes\.md\OpenWithProgids` | `Markdown Document` | 让 Trifluisnote 出现在「打开方式」列表 |
+| `Classes\.md\OpenWithProgids` | `Markdown Document` | 让 Vynhelnote 出现在「打开方式」列表 |
 | `Classes\Markdown Document` | `Markdown 文档` | ProgID 本身 |
-| `Classes\Markdown Document\shell\open\command` | `"<安装目录>\Trifluisnote.exe" "%1"` | 双击 .md 的实际命令（**带引号**） |
+| `Classes\Markdown Document\shell\open\command` | `"<安装目录>\Vynhelnote.exe" "%1"` | 双击 .md 的实际命令（**带引号**） |
 | `Classes\Markdown Document\DefaultIcon` | `"<安装目录>\resources\md.ico"` | .md 的图标 |
-| `Classes\Applications\Trifluisnote.exe\shell\open\command` | `"<安装目录>\Trifluisnote.exe" "%1"` | 「打开方式」里那一项的命令 |
-| `Classes\Applications\Trifluisnote.exe\SupportedTypes` | `.md` | 声明这个应用能打开 .md |
+| `Classes\Applications\Vynhelnote.exe\shell\open\command` | `"<安装目录>\Vynhelnote.exe" "%1"` | 「打开方式」里那一项的命令 |
+| `Classes\Applications\Vynhelnote.exe\SupportedTypes` | `.md` | 声明这个应用能打开 .md |
 | `Uninstall\{io.trifluisnote.app}_is1` | 安装信息 | 卸载入口 / 重装时的升级依据 |
 
 写这些键的是 `build/installer.nsh`（`nsis.include`），配置入口在 `electron-builder.yml`
@@ -495,7 +497,7 @@ build/
 ```powershell
 # 1. 以真实 .md 启动（带调试端口）
 #    用便携版 exe：它始终是最新构建，不会像 win-unpacked 那样被运行中的实例锁住
-$exe = 'release\Trifluisnote-0.3.0-x64-portable.exe'
+$exe = 'release\Vynhelnote-0.3.0-x64-portable.exe'
 Start-Process $exe -ArgumentList @($doc, '--remote-debugging-port=9444')
 
 # 2. 探针：DOM 结构、表格、高亮 token、主题切换、查找栏、控制台错误

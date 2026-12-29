@@ -47,7 +47,7 @@ import type { EditorView } from '@milkdown/prose/view'
 import type { Node as PMNode } from '@milkdown/prose/model'
 import { $prose } from '@milkdown/utils'
 
-const KEY = new PluginKey<DecorationSet>('trifluisnote-task-list')
+const KEY = new PluginKey<DecorationSet>('vynhelnote-task-list')
 
 const BOX_UNCHECKED = '☐'
 const BOX_CHECKED = '☑'

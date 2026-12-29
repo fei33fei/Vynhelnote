@@ -102,7 +102,7 @@ async function connect() {
 /* ---------- 启动 / 停止 ---------- */
 
 function killAll() {
-  const names = ['Trifluisnote.exe', 'electron.exe']
+  const names = ['Vynhelnote.exe', 'electron.exe']
   for (const name of names) {
     try {
       execSync(`taskkill /F /IM ${name}`, { stdio: 'ignore' })

@@ -1,9 +1,9 @@
 appId: io.trifluisnote.app
-productName: Trifluisnote
+productName: Vynhelnote
 copyright: Copyright © 2026 Fey
 
 # 与 electron-builder.yml 相同，只是输出目录换成 release/next。
-# 用途：正在运行的 Trifluisnote 会锁住 release\win-unpacked\resources\app.asar，
+# 用途：正在运行的 Vynhelnote 会锁住 release\win-unpacked\resources\app.asar，
 # 导致 electron-builder 无法原地重打包；先用这个配置出到 release/next，
 # 再把产物覆盖回 release\ 即可，不必先退出正在运行的程序。
 
@@ -21,7 +21,7 @@ asar: true
 publish:
   provider: github
   owner: fei33fei
-  repo: Trifluisnote
+  repo: Vynhelnote
 
 # 只保留中英文，减小安装包体积
 electronLanguages:
@@ -44,7 +44,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Trifluisnote
+  shortcutName: Vynhelnote
   deleteAppDataOnUninstall: false
   # 补写 Applications\<exe> 注册项，让应用出现在「打开方式」列表里
   include: build/installer.nsh
@@ -52,7 +52,7 @@ nsis:
 portable:
   artifactName: ${productName}-${version}-${arch}-portable.${ext}
 
-# 双击 .md 文件直接用 Trifluisnote 打开
+# 双击 .md 文件直接用 Vynhelnote 打开
 fileAssociations:
   - ext: md
     name: Markdown Document

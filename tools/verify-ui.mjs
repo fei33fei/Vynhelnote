@@ -16,7 +16,7 @@
  *   5. 多标签页：新建 / 切换 / 脏标记
  *
  * 全程用独立的临时 userData（--user-data-dir），不碰用户真实的
- * %APPDATA%\trifluisnote，也不按进程名批量杀进程。
+ * %APPDATA%\vynhelnote，也不按进程名批量杀进程。
  */
 
 import { spawn, execSync } from 'node:child_process'

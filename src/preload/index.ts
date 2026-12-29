@@ -5,10 +5,10 @@ import type {
   ExportPayload,
   ImageSaveRequest,
   TabState,
-  TrifluisnoteApi,
+  VynhelnoteApi,
 } from '../shared/types'
 
-const api: TrifluisnoteApi = {
+const api: VynhelnoteApi = {
   openFile: () => ipcRenderer.invoke('dialog:open'),
   readFile: (filePath) => ipcRenderer.invoke('file:read', filePath),
   saveFile: (filePath, content, encoding) =>

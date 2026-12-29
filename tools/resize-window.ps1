@@ -11,7 +11,7 @@ public class RS {
 # 用法：resize-window.ps1 <pid> <宽> <高>
 #
 # 必须按 PID 定位：同机可能同时跑着开发版（electron.exe）和打包版
-#（Trifluisnote.exe），按标题找第一个会缩错窗口。
+#（Vynhelnote.exe），按标题找第一个会缩错窗口。
 # 最大化走另一个脚本 maximize-window.ps1。
 $targetPid = [int]$args[0]
 $proc = Get-Process -Id $targetPid -ErrorAction SilentlyContinue

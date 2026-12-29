@@ -18,9 +18,9 @@ $out = $args[0]
 $wantW = if ($args.Count -ge 2) { [int]$args[1] } else { 0 }
 $wantH = if ($args.Count -ge 3) { [int]$args[2] } else { 0 }
 $proc = Get-Process -ErrorAction SilentlyContinue |
-  Where-Object { $_.ProcessName -in @('electron','Trifluisnote') -and $_.MainWindowTitle -like '*Trifluisnote*' } |
+  Where-Object { $_.ProcessName -in @('electron','Vynhelnote') -and $_.MainWindowTitle -like '*Vynhelnote*' } |
   Select-Object -First 1
-if (-not $proc) { throw '没找到 Trifluisnote 窗口' }
+if (-not $proc) { throw '没找到 Vynhelnote 窗口' }
 $hwnd = $proc.MainWindowHandle
 [void][W33]::ShowWindow($hwnd, 9)
 [void][W33]::SetForegroundWindow($hwnd)

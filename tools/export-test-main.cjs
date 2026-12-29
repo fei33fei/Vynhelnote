@@ -13,7 +13,7 @@ const { buildExportHtml, renderPdf } = require('../tmp-export-test/export-test.c
 const OUT_DIR = process.argv[2] || process.env.TFN_EXPORT_OUT || path.join(process.cwd(), 'export-test-out')
 
 const HTML = `
-<h1>Trifluisnote 导出验证</h1>
+<h1>Vynhelnote 导出验证</h1>
 <p>段落文本，含 <strong>粗体</strong> 与 <a href="https://example.com">链接</a>。</p>
 <ul><li>列表项一</li><li>列表项二</li></ul>
 <ul>

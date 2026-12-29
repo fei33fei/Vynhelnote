@@ -35,7 +35,7 @@ let sawEvent = false
 let bound = false
 
 const STATUS_HTML = `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>Trifluisnote</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Vynhelnote</title>
 <style>
   html, body { margin: 0; height: 100%; background: #fff; color: #1f2328;
     font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
@@ -183,7 +183,7 @@ async function onUpdateAvailable(info: UpdateInfo): Promise<void> {
     return
   }
 
-  openStatus('正在更新 Trifluisnote')
+  openStatus('正在更新 Vynhelnote')
   setStatus('正在下载更新… 0%', 0)
   try {
     await autoUpdater.downloadUpdate()

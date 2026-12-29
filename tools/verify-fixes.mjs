@@ -1,5 +1,5 @@
 /**
- * 验收脚本：用 CDP 连上正在运行的 Trifluisnote，真实点击验证三项修复。
+ * 验收脚本：用 CDP 连上正在运行的 Vynhelnote，真实点击验证三项修复。
  *
  * 用法：
  *   npx electron . --remote-debugging-port=9222     # 另开一个终端启动

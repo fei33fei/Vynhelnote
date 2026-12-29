@@ -18,7 +18,7 @@ const defaultAsar = join(
   'AppData',
   'Local',
   'Programs',
-  'Trifluisnote',
+  'Vynhelnote',
   'resources',
   'app.asar',
 )

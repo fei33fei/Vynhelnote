@@ -1,5 +1,5 @@
 /**
- * 截取运行中的 Trifluisnote 窗口，用于核验中文渲染。
+ * 截取运行中的 Vynhelnote 窗口，用于核验中文渲染。
  * 用法：node shot-app.mjs <cdpPort> <pngPath>
  */
 const port = process.argv[2] ?? '9666'

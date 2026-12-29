@@ -179,7 +179,7 @@ export function registerIpc(): void {
       buttons: ['确定', '取消'],
       defaultId: 0,
       cancelId: 1,
-      title: 'Trifluisnote',
+      title: 'Vynhelnote',
       message,
       detail,
     }

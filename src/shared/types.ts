@@ -135,7 +135,7 @@ export interface MenuSpec {
 }
 
 /** 预加载脚本通过 contextBridge 暴露给渲染进程的 API。 */
-export interface TrifluisnoteApi {
+export interface VynhelnoteApi {
   /** 打开文件对话框并读取内容 */
   openFile(): Promise<OpenResult>
   /** 直接读取指定路径的文件（拖放打开用；编码探测与「打开」一致） */
@@ -191,13 +191,13 @@ export interface TrifluisnoteApi {
 }
 
 /** 菜单命令转发接口。 */
-export interface TrifluisnoteMenuApi {
+export interface VynhelnoteMenuApi {
   onCommand(cb: (command: string, payload?: unknown) => void): () => void
 }
 
 declare global {
   interface Window {
-    tfn: TrifluisnoteApi
-    tfnMenu: TrifluisnoteMenuApi
+    tfn: VynhelnoteApi
+    tfnMenu: VynhelnoteMenuApi
   }
 }

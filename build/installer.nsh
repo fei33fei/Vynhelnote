@@ -5,7 +5,7 @@
 ;   扩展名 → ProgID、ProgID → 打开命令、ProgID 的图标。
 ; 它**不写** Software\Classes\Applications\<exe>。少了这一项，
 ; 应用就不会出现在 Windows 的「打开方式」列表里：
-; 右键 md 文件 → 打开方式，列表里没有 Trifluisnote，只能去「选择其他应用」
+; 右键 md 文件 → 打开方式，列表里没有 Vynhelnote，只能去「选择其他应用」
 ; 里翻文件夹找 exe。默认关联虽然能用，但用户等于「没装上」。
 ;
 ; 这里把缺的键补上，并在卸载时清掉。
@@ -44,7 +44,7 @@
   ; electron-builder 26 的 APP_ASSOCIATE 宏生成的是
   ;     "$appExe \"%1\""
   ; NSIS 解析之后落到注册表里是
-  ;     D:\path\Trifluisnote.exe "%1"          ← exe 路径没有引号
+  ;     D:\path\Vynhelnote.exe "%1"          ← exe 路径没有引号
   ; 装到带空格的目录（Program Files、用户自选目录）时双击会直接失败，
   ; 所以这里用 customInstall 覆盖成带引号的写法。
   WriteRegStr SHELL_CONTEXT "Software\Classes\Markdown Document\shell\open\command" "" '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" "%1"'
@@ -54,11 +54,11 @@
   ;
   ; FileExts\.md\UserChoice 由 Windows 自己管（带 Hash 校验），
   ; 安装器既不读也不写 —— 用户在系统里选的默认应用保持不变，
-  ; Trifluisnote 只是作为「可选的打开方式」登记进去。
+  ; Vynhelnote 只是作为「可选的打开方式」登记进去。
 
   ; 删掉首次启动标记 = 这次安装算「刚装好」，启动内容会再出现一次。
-  ; （Windows 路径不区分大小写，Trifluisnote / trifluisnote 是同一个目录。）
-  Delete "$APPDATA\Trifluisnote\first-run.done"
+  ; （Windows 路径不区分大小写，Vynhelnote / vynhelnote 是同一个目录。）
+  Delete "$APPDATA\Vynhelnote\first-run.done"
 
   !insertmacro UPDATEFILEASSOC
 !macroend

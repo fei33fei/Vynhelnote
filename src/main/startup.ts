@@ -8,9 +8,9 @@ import { app } from 'electron'
  * 放在主进程而不是渲染层：渲染层只负责「显示主进程给的内容」，
  * 「什么时候给、给不给」属于启动策略，留在主进程才有唯一真相源。
  */
-export const STARTUP_CONTENT = `# Trifluisnote
+export const STARTUP_CONTENT = `# Vynhelnote
 
-欢迎使用 **Trifluisnote** —— 一个所见即所得的 Markdown 桌面编辑器。
+欢迎使用 **Vynhelnote** —— 一个所见即所得的 Markdown 桌面编辑器。
 
 - [x] 表格、任务列表、删除线（GFM）
 - [x] 代码高亮
@@ -24,7 +24,7 @@ export const STARTUP_CONTENT = `# Trifluisnote
 > 输入 Markdown 的同时就能看到渲染结果。
 
 \`\`\`js
-console.log('hello, trifluis')
+console.log('hello, vynhel')
 \`\`\`
 
 | 功能 | 状态 | 备注 |
